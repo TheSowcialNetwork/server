@@ -1,0 +1,20 @@
+# Sowcial topic permissions
+# Place at /etc/mosquitto/aclfile on the Pi.
+#
+# Users are created with:
+#   sudo mosquitto_passwd -c /etc/mosquitto/passwd allotment-box1
+#   sudo mosquitto_passwd /etc/mosquitto/passwd ingest
+
+# The sensor box can only publish. It cannot read anything, and it cannot
+# touch other devices' topics.
+user allotment-box1
+topic write allotment/box1/#
+
+# The ingestion service can only read. It cannot publish.
+user ingest
+topic read allotment/#
+
+# Any future sensor boxes follow the same pattern. Add a user block per box
+# so you can revoke one device without touching the others.
+# user allotment-box2
+# topic write allotment/box2/#

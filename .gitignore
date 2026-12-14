@@ -1,0 +1,8 @@
+passwd
+*.pem
+*.key
+*.crt
+.env
+certs/*
+!certs/README.md
+!certs/.gitignore
